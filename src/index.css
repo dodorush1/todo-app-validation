@@ -1,0 +1,408 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #dfe3e8;
+  --text: #1f2733;
+  --muted: #667282;
+  --accent: #2b6cb0;
+  --accent-hover: #245a94;
+  --danger: #c53030;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: var(--muted);
+}
+
+.panel {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Форма */
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+}
+
+.form-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+}
+
+.form-row input.is-invalid,
+.todo-edit.is-invalid {
+  border-color: var(--danger);
+  background: #fff5f5;
+}
+
+.form-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 18px;
+  font-size: 13px;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--danger);
+}
+
+.char-counter {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.char-counter.is-near {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.char-counter.is-over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+button {
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #eef1f5;
+  border-color: #cfd6de;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.link-button:hover:not(:disabled) {
+  background: none;
+  color: var(--danger);
+}
+
+/* Поиск */
+
+.todo-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 8px 92px 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+}
+
+.search-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+}
+
+.search-status {
+  position: absolute;
+  right: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.search-count {
+  margin: 0;
+  color: var(--muted);
+}
+
+.search-history {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Фильтры */
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.filter {
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.filter:hover:not(:disabled) {
+  background: #eef1f5;
+  border-color: transparent;
+  color: var(--text);
+}
+
+.filter.active {
+  background: #e7effa;
+  border-color: #c9dcf2;
+  color: var(--accent);
+}
+
+.filters-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Список */
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.todo-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.todo-item.completed .todo-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.edit-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todo-edit {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  outline: none;
+}
+
+.edit-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.delete-button {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.delete-button:hover:not(:disabled) {
+  background: #fdf2f2;
+  border-color: #f0c9c9;
+  color: var(--danger);
+}
+
+mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: #fdf0c2;
+  color: inherit;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 14px;
+}
+
+.empty {
+  padding: 28px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.error-state {
+  border-color: #f0c9c9;
+  background: #fdf2f2;
+  color: var(--danger);
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding: 24px 14px 40px;
+  }
+
+  .form-row,
+  .search-row {
+    flex-wrap: wrap;
+  }
+
+  .form-row input,
+  .search-field {
+    flex-basis: 100%;
+  }
+
+  .filters {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
